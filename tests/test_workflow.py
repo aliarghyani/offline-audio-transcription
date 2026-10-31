@@ -326,6 +326,67 @@ def test_raw_native_output_reused_without_loading(product, monkeypatch):
     assert read_artifact(Path(done["json_path"]))["model"]["asr"]["revision"]
 
 
+@pytest.mark.parametrize("profile", ["fast", "quality", "full"])
+def test_memory_failure_resume_preserves_upstream_and_lineage(
+    product, synthetic, monkeypatch, profile
+):
+    from test_asr_memory import SyntheticEngine
+
+    from session_pipeline.asr_retry import transcribe_clip
+
+    config, source = product
+    original_source = source.read_bytes()
+    sid = build_session_source(source).session_id
+    adapter = workflow.LocalStages(config, source, sid, "auto-prefer-retry")
+    # Exercise the real ASR publisher + bounded preprocessing through a synthetic model.
+    calls = []
+    fail = True
+
+    def execute_asr():
+        calls.append("ASR")
+        engine = SyntheticEngine(
+            config.application.work_path / ".asr-scratch",
+            MemoryError("synthetic allocation failure") if fail else None,
+        )
+        return raw_asr.execute(
+            config, sid, engine_factory=lambda _: engine, inference=transcribe_clip
+        )
+
+    original_run = synthetic.run
+
+    def run(self, stage, results):
+        if stage == "ASR":
+            return execute_asr()
+        return original_run(self, stage, results)
+
+    monkeypatch.setattr(synthetic, "run", run)
+    failed = workflow.transcribe_one(config, source, profile=profile, adapter_factory=synthetic)
+    assert failed["state"] == "FAILED" and failed["stopped_at"] == "ASR"
+    assert "ASR memory allocation failed" in failed["error"]
+    upstream = {
+        p: p.read_bytes() for p in (adapter.work / "ingest.json", adapter.work / "integrity.json")
+    }
+    fp = raw_asr.identity(config, read_artifact(adapter.work / "integrity.json"))
+    assert not adapter.raw.exists()
+    assert not (adapter.work / "asr" / fp / "raw-inference.json").exists()
+    fail = False
+    done = workflow.transcribe_one(config, source, profile=profile, adapter_factory=synthetic)
+    assert done["state"] in {"SUCCEEDED", "SUCCEEDED_WITH_WARNINGS", "WAITING_FOR_USER"}
+    assert done["stages"]["INTEGRITY"]["reused"]
+    assert calls == ["ASR", "ASR"]
+    assert upstream == {p: p.read_bytes() for p in upstream}
+    raw = read_artifact(adapter.raw)
+    assert raw["stage_fingerprint"] == fp
+    assert raw["source_sha256"] == build_session_source(source).source_sha256
+    assert raw["parent_checksums"] == {
+        "integrity": read_artifact(adapter.work / "integrity.json")["artifact_checksum"]
+    }
+    assert [s["text"] for s in raw["segments"]] == ["one", "two"]
+    # Completed canonical ASR reuses without loading a model, even after a memory failure.
+    raw_asr.execute(config, sid, engine_factory=lambda _: pytest.fail("repeated ASR"))
+    assert source.read_bytes() == original_source
+
+
 @pytest.mark.parametrize(
     "policy,partial,raw_recovery",
     [

@@ -149,6 +149,7 @@ remain ignored. Reference transcript content never conditions fresh ASR; its dir
 is rejected as input. No private recording/transcript is stored in tests.
 
 See [workflow design and acceptance](docs/WORKFLOW.md), [architecture](docs/ARCHITECTURE.md),
+[long-audio ASR memory behavior](docs/ASR_MEMORY.md),
 [artifacts](docs/ARTIFACTS.md), [privacy](docs/PRIVACY.md), [ASR QA](docs/ASR_QUALITY.md),
 [alignment](docs/ALIGNMENT.md), [diarization](docs/DIARIZATION.md),
 [attribution](docs/ATTRIBUTION.md), and [final rendering](docs/FINAL_TRANSCRIPT.md).

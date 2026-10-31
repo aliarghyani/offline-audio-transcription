@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import copy
+import gc
 import importlib.metadata
 import json
 import os
@@ -288,17 +289,25 @@ def local_engine(root: Path):
         raise ValueError("wrong local model revision")
     from faster_whisper import WhisperModel
 
-    model = WhisperModel(
-        str(path),
-        device=DECODE["device"],
-        compute_type=DECODE["compute_type"],
-        cpu_threads=DECODE["cpu_threads"],
-        num_workers=DECODE["num_workers"],
-        local_files_only=True,
-        use_auth_token=False,
-    )
+    from session_pipeline.asr_memory import allocation_error, is_allocation_failure
+
+    try:
+        model = WhisperModel(
+            str(path),
+            device=DECODE["device"],
+            compute_type=DECODE["compute_type"],
+            cpu_threads=DECODE["cpu_threads"],
+            num_workers=DECODE["num_workers"],
+            local_files_only=True,
+            use_auth_token=False,
+        )
+    except (MemoryError, RuntimeError) as error:
+        if not is_allocation_failure(error):
+            raise
+        raise allocation_error("large-v3 model loading", error) from error
     if model.model.compute_type not in {"int8", "int8_float32"}:
         raise ValueError("requested INT8 runtime unavailable")
+    model._session_asr_scratch = root / "work" / ".asr-scratch"
     return model
 
 
@@ -320,23 +329,45 @@ def transcribe_clip(
             "temperature",
         )
     }
-    iterator, info = engine.transcribe(str(clip), **settings)
+    from session_pipeline.asr_memory import (
+        PREPROCESSING,
+        allocation_error,
+        is_allocation_failure,
+        prepared_audio,
+    )
+
+    bounded = hasattr(engine, "_session_asr_scratch")
+    context = prepared_audio(engine, clip) if bounded else contextlib.nullcontext(str(clip))
     segments = []
-    for native in iterator:  # Consume the lazy iterator completely before marking success.
-        segment = asdict(native)
-        segment["start"] += offset
-        segment["end"] += offset
-        for word in segment.get("words") or []:
-            word["start"] += offset
-            word["end"] += offset
-        segments.append(segment)
-        if checkpoint is not None:
-            checkpoint(segments)
+    try:
+        with context as audio:
+            iterator, info = engine.transcribe(audio, **settings)
+            try:
+                for native in iterator:  # Complete lazy decoding before releasing mappings.
+                    segment = asdict(native)
+                    segment["start"] += offset
+                    segment["end"] += offset
+                    for word in segment.get("words") or []:
+                        word["start"] += offset
+                        word["end"] += offset
+                    segments.append(segment)
+                    if checkpoint is not None:
+                        checkpoint(segments)
+            finally:
+                if hasattr(iterator, "close"):
+                    iterator.close()
+    except (MemoryError, RuntimeError) as error:
+        if not is_allocation_failure(error):
+            raise
+        if str(error).startswith("ASR memory allocation failed"):
+            raise
+        raise allocation_error("feature extraction or sequential decoding", error) from error
     return segments, {
         "elapsed_seconds": time.perf_counter() - started,
         "decoded_duration": info.duration,
         "language": info.language,
         "actual_compute_type": engine.model.compute_type,
+        "preprocessing": PREPROCESSING if bounded else "injected-engine",
     }
 
 
@@ -537,6 +568,9 @@ def run_retry(
         except Exception as error:
             save_progress("FAILED", completed, type(error).__name__)
             raise
+        finally:
+            del engine
+            gc.collect()
     return {
         "status": "SUCCEEDED",
         "completed_windows": completed,
