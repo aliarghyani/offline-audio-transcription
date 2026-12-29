@@ -3,6 +3,7 @@
 /reference_transcripts/
 /work/
 /outputs/
+/exports/ravaq-tinyasr/
 /models/
 /.cache/
 /.hf_cache/
