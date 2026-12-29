@@ -1,0 +1,30 @@
+INGEST...
+ASR...
+ASR_QA...
+ASR_RETRY...
+REVIEW...
+ALIGNMENT...
+DIARIZATION...
+ATTRIBUTION...
+IDENTITY_MAPPING...
+Source: E:\personal\transcripts\sessions\session9.m4a
+Session: s-0668c32bccbd49c23c0f   Profile: full   State: WAITING_FOR_USER
+Source duration: 4871.915 seconds
+INGEST             SUCCEEDED  0.17s
+INTEGRITY          SUCCEEDED  11.62s  reused
+ASR                SUCCEEDED  14975.27s
+ASR_QA             SUCCEEDED_WITH_WARNINGS  0.20s
+ASR_RETRY          SUCCEEDED  960.78s
+REVIEW             SUCCEEDED  2.97s
+ALIGNMENT          SUCCEEDED_WITH_WARNINGS  1488.94s
+DIARIZATION        SUCCEEDED_WITH_WARNINGS  5741.49s
+ATTRIBUTION        SUCCEEDED_WITH_WARNINGS  2.40s
+IDENTITY_MAPPING   WAITING_FOR_USER  14.76s
+FINAL_RENDER       PENDING
+Warning: 51 ASR segments; 51 entries flagged for triage
+Warning: alignment contains partial/unaligned words; original text preserved
+Warning: diarization attribution warnings: {'LONG_UNCOVERED_INTERVAL': 0, 'SUSPICIOUS_SHORT_TURN': 84, 'UNCOVERED_REVIEWED_BOUNDS': 8}
+Warning: 18 words have unknown speaker
+Alignment warnings: unaligned_words=0, failed_segments=0, partial_segments=0, suspicious_word_durations=36, partial_units=0, failed_units=0
+Review: uv run --no-sync session-pipeline review s-0668c32bccbd49c23c0f --open
+Batch summary: succeeded=0, succeeded_with_warnings=0, failed=0, waiting_blocking=1, skipped_reused=0, unprocessed=0

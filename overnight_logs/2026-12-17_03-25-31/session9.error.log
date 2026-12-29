@@ -1,0 +1,43 @@
+E:\personal\transcripts\.venv\Lib\site-packages\transformers\configuration_utils.py:335: UserWarning: Passing `gradient_checkpointing` to a config initialization is deprecated and will be removed in v5 Transformers. Using `model.gradient_checkpointing_enable()` instead, or if you are using the `Trainer` API, pass `gradient_checkpointing=True` in your `TrainingArguments`.
+  warnings.warn(
+Alignment unit 1/17: SUCCEEDED
+Alignment unit 2/17: SUCCEEDED
+Alignment unit 3/17: SUCCEEDED
+Alignment unit 4/17: SUCCEEDED
+Alignment unit 5/17: SUCCEEDED
+Alignment unit 6/17: SUCCEEDED
+Alignment unit 7/17: SUCCEEDED
+Alignment unit 8/17: SUCCEEDED
+Alignment unit 9/17: SUCCEEDED
+Alignment unit 10/17: SUCCEEDED
+Alignment unit 11/17: SUCCEEDED
+Alignment unit 12/17: SUCCEEDED
+Alignment unit 13/17: SUCCEEDED
+Alignment unit 14/17: SUCCEEDED
+Alignment unit 15/17: SUCCEEDED
+Alignment unit 16/17: SUCCEEDED
+Alignment unit 17/17: SUCCEEDED
+E:\personal\transcripts\.venv\Lib\site-packages\pyannote\audio\core\io.py:48: UserWarning: 
+torchcodec is not installed correctly so built-in audio decoding will fail. Solutions are:
+* use audio preloaded in-memory as a {'waveform': (channel, time) torch.Tensor, 'sample_rate': int} dictionary;
+* fix torchcodec installation. Error message was:
+
+Could not load libtorchcodec. Likely causes:
+          1. FFmpeg is not properly installed in your environment. We support
+             versions 4, 5, 6 and 7.
+          2. The PyTorch version (2.8.0+cpu) is not compatible with
+             this version of TorchCodec. Refer to the version compatibility
+             table:
+             https://github.com/pytorch/torchcodec?tab=readme-ov-file#installing-torchcodec.
+          3. Another runtime dependency; see exceptions below.
+        The following exceptions were raised as we tried to load libtorchcodec:
+        
+[start of libtorchcodec loading traceback]
+FFmpeg version 7: Could not find module 'E:\personal\transcripts\.venv\Lib\site-packages\torchcodec\libtorchcodec_core7.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+FFmpeg version 6: Could not find module 'E:\personal\transcripts\.venv\Lib\site-packages\torchcodec\libtorchcodec_core6.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+FFmpeg version 5: Could not find module 'E:\personal\transcripts\.venv\Lib\site-packages\torchcodec\libtorchcodec_core5.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+FFmpeg version 4: Could not find module 'E:\personal\transcripts\.venv\Lib\site-packages\torchcodec\libtorchcodec_core4.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+[end of libtorchcodec loading traceback].
+  warnings.warn(
+E:\personal\transcripts\.venv\Lib\site-packages\pyannote\audio\models\blocks\pooling.py:103: UserWarning: std(): degrees of freedom is <= 0. Correction should be strictly less than the reduction factor (input numel divided by output numel). (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\ReduceOps.cpp:1839.)
+  std = sequences.std(dim=-1, correction=1)

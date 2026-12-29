@@ -1,0 +1,23 @@
+INGEST...
+ASR...
+ASR_QA...
+ASR_RETRY...
+REVIEW...
+Source: E:\personal\transcripts\sessions\session8.m4a
+Session: s-0f8a1f2cf3451c63597d   Profile: full   State: FAILED
+Source duration: 3661.632 seconds
+INGEST             SUCCEEDED  0.18s
+INTEGRITY          SUCCEEDED  4.11s  reused
+ASR                SUCCEEDED  9313.64s
+ASR_QA             SUCCEEDED_WITH_WARNINGS  0.13s
+ASR_RETRY          SUCCEEDED  516.98s
+REVIEW             FAILED  1.27s
+ALIGNMENT          PENDING
+DIARIZATION        PENDING
+ATTRIBUTION        PENDING
+IDENTITY_MAPPING   PENDING
+FINAL_RENDER       PENDING
+Warning: 38 ASR segments; 38 entries flagged for triage
+Error: session start or tail lost
+Batch summary: succeeded=0, succeeded_with_warnings=0, failed=1, waiting_blocking=0, skipped_reused=0, unprocessed=0
+Failed: E:\personal\transcripts\sessions\session8.m4a (s-0f8a1f2cf3451c63597d)
