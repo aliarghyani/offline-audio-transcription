@@ -1,0 +1,15 @@
+{
+  "version": "0.1",
+  "domain": "software (synthetic)",
+  "terms": [
+    {
+      "id": "cache",
+      "preferred": "کش",
+      "aliases": ["کَش"],
+      "definition": "حافظهٔ موقت",
+      "context": "مرورگر",
+      "status": "approved",
+      "evidence": ["synthetic:cache"]
+    }
+  ]
+}

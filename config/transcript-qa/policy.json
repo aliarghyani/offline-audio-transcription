@@ -1,0 +1,11 @@
+{
+  "version": "0.1",
+  "language": "fa",
+  "max_segments": 12,
+  "max_chars": 4000,
+  "context_chars": 500,
+  "gap_seconds": 10,
+  "max_proposals": 40,
+  "editorial_rules": ["space_before_punctuation", "arabic_letter"],
+  "semantic_categories": ["semantic", "negation", "number", "date", "attribution", "quotation", "repetition", "omission", "unclear_phrase", "audio_gap", "semantic_substitution", "grammatical_or_spoken", "title_vs_spoken_word", "idiom", "possible_music_or_sung_content"]
+}

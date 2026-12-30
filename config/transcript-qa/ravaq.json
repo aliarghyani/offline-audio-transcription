@@ -1,0 +1,128 @@
+{
+  "version": "0.1",
+  "domain": "existential psychology",
+  "terms": [
+    {
+      "id": "yalom",
+      "preferred": "اروین یالوم",
+      "aliases": [
+        "اروین یالو",
+        "ارمینیلا"
+      ],
+      "context": "کتاب",
+      "evidence": [
+        "QA-010, QA-013"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "freud",
+      "preferred": "زیگموند فروید",
+      "aliases": [
+        "زیگمونت فروید"
+      ],
+      "context": "فروید",
+      "evidence": [
+        "QA-017"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "existentialism",
+      "preferred": "اگزیستانسیالیسم",
+      "aliases": [],
+      "context": "",
+      "evidence": [
+        "Protocol v0.1 §6"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "therapy",
+      "preferred": "روان‌درمانی اگزیستانسیال",
+      "aliases": [],
+      "context": "",
+      "evidence": [
+        "Protocol v0.1 §6"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "drive",
+      "preferred": "سائق‌ها",
+      "definition": "صورت جمع سائق یا پیشران",
+      "aliases": [
+        "سایق‌ها"
+      ],
+      "context": "پیشران",
+      "evidence": [
+        "QA-030"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "origin",
+      "preferred": "خاستگاه",
+      "aliases": [
+        "خواستگاه"
+      ],
+      "context": "روان",
+      "evidence": [
+        "QA-022"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "joy",
+      "preferred": "حظ",
+      "aliases": [],
+      "context": "",
+      "evidence": [
+        "Protocol v0.1 §6"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "goal",
+      "preferred": "غایت",
+      "aliases": [],
+      "context": "",
+      "evidence": [
+        "Protocol v0.1 §6"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "empty-nest",
+      "preferred": "سندرم آشیانه خالی",
+      "aliases": [
+        "سندرم آشیانی خالی"
+      ],
+      "context": "سندرم",
+      "evidence": [
+        "QA-024"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "reaction",
+      "preferred": "واکنش‌سازی",
+      "aliases": [],
+      "context": "",
+      "evidence": [
+        "Protocol v0.1 §6"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "archaeology",
+      "preferred": "روان‌باستان‌شناسی",
+      "aliases": [],
+      "context": "",
+      "evidence": [
+        "Protocol v0.1 §6"
+      ],
+      "status": "seed"
+    }
+  ]
+}
